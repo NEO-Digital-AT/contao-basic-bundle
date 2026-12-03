@@ -117,7 +117,8 @@ the user sees it.
   current host; functions of a paid edition ask `hasEdition('plus', 'pro')`.
 - A licence covers the domains entered in it; the licence service also counts
   the installations a key runs in. Basic sends the identifier of the
-  installation (`License\Installation`) and the domains of its root pages for
+  installation (`License\Installation`, kept in `tl_neo_access` and as a copy
+  in `var/neo_installation_id`) and the domains of its root pages for
   every extension; an extension never assembles domains itself and never asks
   the licence service directly. `LicenseState::$reasons` (domain => `null` or
   `notLicensed`, `installationsExhausted`, `domainsPerInstallationExceeded`),

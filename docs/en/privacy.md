@@ -20,7 +20,7 @@ extension.
 | --- | --- | --- |
 | Route and address of the AI connection, processing location, address and region of the Azure Translator access, the key of DeepL, the keys of the extensions; all keys encrypted (libsodium, keyed by the app secret) | table `tl_neo_access`, one record | until replaced |
 | Licence key of each paid extension (encrypted), the last signed confirmation of the licence service, the domains reported, per domain whether it is covered and why not, the installations of the licence in use, the time of the last check, the last error | table `tl_neo_license`, one row per extension | until the licence key is emptied and saved |
-| Identifier of this installation (32 random characters, not derived from a domain or the server) and the address that stands for root pages without a domain name | record of the page in `tl_neo_access` | as long as the installation exists; not shown, not logged |
+| Identifier of this installation (32 random characters, not derived from a domain or the server) and the address that stands for root pages without a domain name | record of the page in `tl_neo_access`; the identifier also in the file `var/neo_installation_id` | as long as the installation exists; not shown, not logged |
 | Confirmations of the terms: extension, passage, version, user name and user ID, time, language the text was shown in | table `tl_neo_terms` | all of them, as a record; the back end offers no way to delete them |
 | The model list of the route | Contao's application cache | one hour |
 

@@ -17,6 +17,10 @@ use Neo\BasicBundle\Access\AccessPage;
  *   licences" (tl_neo_access.installation_id). It never changes afterwards, also not
  *   on updates or when the cache is cleared; a copy of the database (staging) carries
  *   the same identifier on purpose.
+ * - Kept in a file of the installation as well (var/neo_installation_id). When the
+ *   database loses the identifier (a restored backup, a demo reset every night, a
+ *   database set up anew), the file brings it back, so the installation does not take
+ *   a further place of the licence. The database wins when the two differ.
  * - Never derived from a domain, a path or the server; not a secret, but not shown in
  *   the back end and never written to a log.
  * - The host of a request is kept as well (installation_host): it stands for root
@@ -27,10 +31,20 @@ final class Installation
     public const COLUMN = 'installation_id';
     public const HOST_COLUMN = 'installation_host';
 
+    /**
+     * Name of the file in var/ that keeps a copy of the identifier.
+     */
+    public const FILE = 'neo_installation_id';
+
     private string|null $id = null;
 
-    public function __construct(private readonly Connection $db)
-    {
+    /**
+     * @param string|null $file path of the copy in the files of the installation; null keeps none
+     */
+    public function __construct(
+        private readonly Connection $db,
+        private readonly string|null $file = null,
+    ) {
     }
 
     /**
@@ -48,11 +62,13 @@ final class Installation
             $current = (string) $row[self::COLUMN];
 
             if (!self::isValid($current)) {
-                // Only an empty (or broken) value is replaced: two requests at the same
-                // time end up with the identifier of the one that wrote first.
+                // Only an empty (or broken) value is replaced, by the copy in the files if
+                // there is one: two requests at the same time end up with the identifier of
+                // the one that wrote first.
+                $kept = $this->readFile();
                 $this->db->executeStatement(
                     'UPDATE '.AccessPage::TABLE.' SET '.self::COLUMN.' = ? WHERE id = ? AND '.self::COLUMN.' = ?',
-                    [bin2hex(random_bytes(16)), (int) $row['id'], $current],
+                    ['' !== $kept ? $kept : bin2hex(random_bytes(16)), (int) $row['id'], $current],
                 );
 
                 $current = (string) $this->db->fetchOne('SELECT '.self::COLUMN.' FROM '.AccessPage::TABLE.' WHERE id = ?', [(int) $row['id']]);
@@ -61,7 +77,13 @@ final class Installation
             return '';
         }
 
-        return $this->id = self::isValid($current) ? $current : '';
+        if (!self::isValid($current)) {
+            return $this->id = '';
+        }
+
+        $this->writeFile($current);
+
+        return $this->id = $current;
     }
 
     /**
@@ -86,6 +108,47 @@ final class Installation
             $this->db->update(AccessPage::TABLE, [self::HOST_COLUMN => mb_substr($host, 0, 255)], ['id' => (int) $this->record()['id']]);
         } catch (\Throwable) {
             // Before the database update the column does not exist; the request host is used directly.
+        }
+    }
+
+    /**
+     * The identifier kept in the files, '' when there is none or it is not valid.
+     */
+    private function readFile(): string
+    {
+        if (null === $this->file || !is_file($this->file)) {
+            return '';
+        }
+
+        $kept = trim((string) @file_get_contents($this->file));
+
+        return self::isValid($kept) ? $kept : '';
+    }
+
+    /**
+     * Keeps the identifier in the files; a folder that cannot be written only loses the copy.
+     */
+    private function writeFile(string $id): void
+    {
+        if (null === $this->file || $id === $this->readFile()) {
+            return;
+        }
+
+        try {
+            $directory = \dirname($this->file);
+
+            if (!is_dir($directory)) {
+                @mkdir($directory, 0o775, true);
+            }
+
+            // Written next to it and renamed, so a reader never sees half a file.
+            $temporary = $this->file.'.'.bin2hex(random_bytes(4));
+
+            if (false !== @file_put_contents($temporary, $id."\n") && !@rename($temporary, $this->file)) {
+                @unlink($temporary);
+            }
+        } catch (\Throwable) {
+            // The identifier stays in the database.
         }
     }
 

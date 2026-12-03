@@ -4,6 +4,11 @@ All notable changes to this extension are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-03
+
+### Fixed
+- **An installation no longer takes a further place of its licence after its database was reset.** The identifier of the installation lived only in the database. When the database lost it (restored from an older backup, reset every night on a demo, set up anew), the next licence check created a new identifier, and the licence service counted one more installation until all installations of the licence were in use and the licence stopped working. The identifier is now also kept in `var/neo_installation_id` and taken back from there; the database still wins when the two differ, so a copy of the database (staging) keeps counting as the same installation.
+
 ## [1.0.0] - 2026-11-14
 
 Initial release. Runs on Contao 5.3 to 6.0 with PHP 8.2 to 8.5, as far as the Contao version supports it (Contao 5.7 needs PHP 8.3, Contao 6.0 PHP 8.4).

@@ -125,7 +125,8 @@ es sieht, als maschinelle Übersetzung kennzeichnen.
   `hasEdition('plus', 'pro')`.
 - Eine Lizenz gilt für die in ihr eingetragenen Domains; der Lizenzdienst
   zählt zusätzlich die Installationen, in denen ein Schlüssel läuft. Basic
-  schickt für jede Erweiterung die Kennung der Installation (`License\Installation`) und die Domains ihrer
+  schickt für jede Erweiterung die Kennung der Installation (`License\Installation`, gespeichert in
+  `tl_neo_access` und als Kopie in `var/neo_installation_id`) und die Domains ihrer
   Startpunkte; eine Erweiterung stellt nie selbst Domains zusammen und fragt den
   Lizenzdienst nie selbst. `LicenseState::$reasons` (Domain => `null` oder
   `notLicensed`, `installationsExhausted`, `domainsPerInstallationExceeded`),

@@ -168,7 +168,10 @@ nicht in mehr Installationen verwendet wird als bezahlt.
   einmal, wenn eine Lizenz zum ersten Mal aktiviert oder geprüft wird, und
   behält sie, auch nach Updates. Sie geht bei jeder Prüfung mit. Eine Kopie der
   Datenbank (z. B. Staging) hat dieselbe Kennung und zählt als dieselbe
-  Installation.
+  Installation. Eine Kopie der Kennung liegt in `var/neo_installation_id`:
+  Wird die Datenbank aus einer älteren Sicherung zurückgespielt oder, etwa bei
+  einer Demo, jede Nacht zurückgesetzt, holt Basic die Kennung von dort zurück,
+  und die Installation belegt keinen weiteren Platz der Lizenz.
 - **Domains:** Die Installation meldet den **Domainnamen** jedes Startpunkts.
   Ein Startpunkt ohne Domainnamen steht für die Adresse, von der aus geprüft
   wird (das Backend, oder die Website, wenn der Web-Cron läuft). Höchstens 20.

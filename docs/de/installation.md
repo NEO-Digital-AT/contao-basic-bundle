@@ -92,4 +92,5 @@ Diese Erweiterungen zuerst entfernen.
    Erweiterung zu löschen: die gespeicherten Schlüssel, die Lizenzen und den
    Nachweis der bestätigten Bedingungen. Nur löschen, wenn die Erweiterung
    nicht wieder installiert werden soll und der Nachweis der Bestätigungen
-   nicht mehr gebraucht wird.
+   nicht mehr gebraucht wird. Die Kopie der Kennung der Installation in
+   `var/neo_installation_id` bleibt liegen, bis sie gelöscht wird.

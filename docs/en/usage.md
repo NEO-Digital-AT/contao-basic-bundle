@@ -155,7 +155,11 @@ than paid for.
 - **Installation:** each installation has its own identifier. Basic creates it
   once, when a licence is first activated or checked, and keeps it, also after
   updates. It is sent with every check. A copy of the database (e.g. staging)
-  has the same identifier and counts as the same installation.
+  has the same identifier and counts as the same installation. A copy of the
+  identifier is kept in `var/neo_installation_id`: when the database is
+  restored from an older backup or, as on a demo, reset every night, Basic
+  takes the identifier back from there, and the installation takes no further
+  place of the licence.
 - **Domains:** the installation reports the **Domain name** of each root page.
   A root page without a domain name stands for the address the check is made
   from (the back end, or the website when the web cron runs). At most 20.

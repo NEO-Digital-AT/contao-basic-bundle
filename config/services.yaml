@@ -67,6 +67,11 @@ services:
     Neo\BasicBundle\Access\AccessSettings:
         public: true
 
+    # The identifier of the installation keeps a copy in var/, which a restored database backup does not touch.
+    Neo\BasicBundle\License\Installation:
+        arguments:
+            $file: '%kernel.project_dir%/var/neo_installation_id'
+
     Neo\BasicBundle\Access\AccessCallbacks:
         public: true
 

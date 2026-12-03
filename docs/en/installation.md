@@ -88,4 +88,6 @@ those extensions first.
 3. Run the database update. Contao then offers to delete the tables of the
    extension: the stored keys, the licences and the record of the confirmed
    terms. Delete them only if you do not plan to install the extension again
-   and no longer need the record of the confirmations.
+   and no longer need the record of the confirmations. The copy of the
+   identifier of the installation in `var/neo_installation_id` stays until it
+   is deleted.

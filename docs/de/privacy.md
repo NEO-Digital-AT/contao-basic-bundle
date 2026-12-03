@@ -20,7 +20,7 @@ in der Dokumentation dieser Erweiterung.
 | --- | --- | --- |
 | Route und Adresse der KI-Verbindung, Ort der Verarbeitung, Adresse und Region des Zugangs zu Azure Translator, der Schlüssel von DeepL, die Schlüssel der Erweiterungen; alle Schlüssel verschlüsselt (libsodium, Schlüssel aus dem App-Secret) | Tabelle `tl_neo_access`, ein Datensatz | bis sie ersetzt werden |
 | Lizenzschlüssel jeder bezahlten Erweiterung (verschlüsselt), der letzte signierte Nachweis des Lizenzdienstes, die gemeldeten Domains, je Domain, ob sie abgedeckt ist und warum nicht, die belegten Installationen der Lizenz, der Zeitpunkt der letzten Prüfung, der letzte Fehler | Tabelle `tl_neo_license`, eine Zeile je Erweiterung | bis der Lizenzschlüssel geleert und gespeichert wird |
-| Kennung dieser Installation (32 zufällige Zeichen, nicht aus einer Domain oder dem Server abgeleitet) und die Adresse, die für Startpunkte ohne Domainnamen steht | Datensatz der Seite in `tl_neo_access` | solange die Installation besteht; nicht angezeigt, nicht protokolliert |
+| Kennung dieser Installation (32 zufällige Zeichen, nicht aus einer Domain oder dem Server abgeleitet) und die Adresse, die für Startpunkte ohne Domainnamen steht | Datensatz der Seite in `tl_neo_access`; die Kennung zusätzlich in der Datei `var/neo_installation_id` | solange die Installation besteht; nicht angezeigt, nicht protokolliert |
 | Bestätigungen der Bedingungen: Erweiterung, Passage, Fassung, Benutzername und Benutzer-ID, Zeitpunkt, Sprache, in der der Text angezeigt wurde | Tabelle `tl_neo_terms` | alle, als Nachweis; das Backend bietet keine Möglichkeit, sie zu löschen |
 | Die Modellliste der Route | Zwischenspeicher (Cache) der Anwendung | eine Stunde |
 
